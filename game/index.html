@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Ridge Grand Prix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="lap-box"><span id="lap-label">LAP</span><span id="lap">1/3</span></div>
+      <div id="pos-box"><span id="pos">4th</span></div>
+      <div id="time-box"><span class="hud-cap">TIME</span><span id="race-time">0:00.00</span></div>
+      <div id="best-box"><span class="hud-cap">BEST LAP</span><span id="best-lap">--:--.--</span></div>
+    </div>
+    <div id="hud-right">
+      <div id="speed-box"><span id="speed">0</span><span id="speed-unit">km/h</span></div>
+      <canvas id="minimap" width="220" height="150"></canvas>
+      <div id="gear-box"><span id="gear">D</span></div>
+    </div>
+    <div id="countdown" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+  <div id="menu">
+    <h1 id="game-title">SUNSET RIDGE<br><span>GRAND PRIX</span></h1>
+    <p id="tagline">Three laps. Four cars. One sunset. No brakes on the downhill.</p>
+    <div class="picker-row">
+      <div class="picker" id="car-picker">
+        <h2>YOUR CAR</h2>
+        <div class="car-cards" id="car-cards"></div>
+      </div>
+      <div class="picker" id="track-picker">
+        <h2>TRACK</h2>
+        <div class="track-cards" id="track-cards"></div>
+      </div>
+    </div>
+    <button id="start-btn">START RACE</button>
+    <p id="controls-hint">Steer: ← → or A / D &nbsp;·&nbsp; Accelerate: ↑ or W &nbsp;·&nbsp; Brake: ↓ or S &nbsp;·&nbsp; Drift: Space &nbsp;·&nbsp; Pause: P &nbsp;·&nbsp; Restart: R &nbsp;·&nbsp; Mute: M</p>
+  </div>
+  <div id="results" class="hidden">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <p id="results-place"></p>
+    <table id="results-table"></table>
+    <button id="again-btn">RACE AGAIN</button>
+    <button id="menu-btn">CHANGE CAR / TRACK</button>
+  </div>
+  <div id="pause" class="hidden">
+    <h2>PAUSED</h2>
+    <p>Press P to resume · R to restart · M to mute</p>
+  </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

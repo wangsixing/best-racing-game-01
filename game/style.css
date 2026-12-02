@@ -1,0 +1,79 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #14101d; overflow: hidden; }
+body { font-family: "Segoe UI", Verdana, sans-serif; color: #fff; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; background: #2a1f3d; }
+canvas#game { display: block; width: 1280px; height: 720px; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-left { position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 6px; }
+#lap-box, #pos-box, #time-box, #best-box {
+  background: rgba(12, 8, 24, 0.72); border: 2px solid rgba(255, 190, 80, 0.85);
+  border-radius: 8px; padding: 6px 12px; font-weight: 800; letter-spacing: 1px;
+  width: max-content; text-shadow: 0 2px 4px rgba(0,0,0,.6);
+}
+#lap-label { color: #ffbe50; margin-right: 8px; font-size: 15px; }
+#lap { font-size: 26px; color: #fff; }
+#pos { font-size: 30px; color: #7df9c0; }
+#time-box, #best-box { font-size: 15px; }
+.hud-cap { color: #ffbe50; margin-right: 8px; font-size: 12px; }
+#race-time, #best-lap { font-size: 17px; }
+#hud-right { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+#speed-box { background: rgba(12, 8, 24, 0.72); border: 2px solid rgba(255, 190, 80, 0.85); border-radius: 8px; padding: 4px 14px; text-align: right; }
+#speed { font-size: 44px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+#speed-unit { font-size: 14px; color: #ffbe50; margin-left: 6px; font-weight: 800; }
+#minimap { background: rgba(12, 8, 24, 0.72); border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 8px; }
+#gear-box { background: rgba(12, 8, 24, 0.72); border: 2px solid rgba(125, 249, 192, 0.8); border-radius: 8px; padding: 2px 12px; font-size: 15px; font-weight: 800; color: #7df9c0; }
+#countdown {
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 120px; font-weight: 900; color: #ffbe50;
+  text-shadow: 0 0 30px rgba(255, 120, 40, .9), 0 4px 0 rgba(0,0,0,.5);
+}
+#countdown.go { color: #7df9c0; text-shadow: 0 0 34px rgba(60, 255, 150, .9), 0 4px 0 rgba(0,0,0,.5); }
+#toast {
+  position: absolute; top: 18%; left: 50%; transform: translateX(-50%);
+  background: rgba(12, 8, 24, 0.8); border: 2px solid #ffbe50; border-radius: 8px;
+  padding: 8px 22px; font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #ffe9b0;
+}
+
+/* ---------- Menu / results / pause ---------- */
+#menu, #results, #pause {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(20, 10, 40, 0.82) 0%, rgba(60, 16, 50, 0.72) 55%, rgba(20, 10, 40, 0.88) 100%);
+  text-align: center; padding: 24px;
+}
+#game-title { font-size: 64px; font-weight: 900; line-height: 0.95; letter-spacing: 3px; color: #ffd76a;
+  text-shadow: 0 0 26px rgba(255, 150, 40, .8), 0 4px 0 rgba(0,0,0,.55); }
+#game-title span { color: #fff; font-size: 52px; letter-spacing: 10px; }
+#tagline { margin-top: 12px; font-size: 17px; color: #ffe9b0; font-style: italic; }
+.picker-row { display: flex; gap: 40px; margin-top: 26px; }
+.picker h2 { font-size: 15px; letter-spacing: 4px; color: #ffbe50; margin-bottom: 10px; }
+.car-cards, .track-cards { display: flex; gap: 12px; }
+.car-card, .track-card {
+  width: 168px; padding: 12px 10px; border-radius: 10px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: transform .12s, border-color .12s, background .12s;
+}
+.car-card:hover, .track-card:hover { transform: translateY(-3px); border-color: #ffbe50; }
+.car-card.selected, .track-card.selected { border-color: #7df9c0; background: rgba(125, 249, 192, 0.14); box-shadow: 0 0 18px rgba(125, 249, 192, .35); }
+.car-swatch { height: 44px; border-radius: 6px; margin-bottom: 8px; }
+.car-card h3, .track-card h3 { font-size: 17px; margin-bottom: 4px; }
+.car-card p, .track-card p { font-size: 12.5px; color: #d8cfe8; line-height: 1.35; }
+.track-thumb { height: 64px; border-radius: 6px; margin-bottom: 8px; background: #241a38; }
+button {
+  margin-top: 26px; padding: 14px 44px; font-size: 22px; font-weight: 900; letter-spacing: 3px;
+  color: #1a0f2e; background: linear-gradient(180deg, #ffd76a, #ff9a3c); border: none; border-radius: 10px;
+  cursor: pointer; box-shadow: 0 6px 0 #a34d12, 0 10px 24px rgba(0,0,0,.5);
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(4px); box-shadow: 0 2px 0 #a34d12; }
+#controls-hint { margin-top: 18px; font-size: 13.5px; color: #cfc4e2; }
+#results h2, #pause h2 { font-size: 52px; font-weight: 900; letter-spacing: 4px; color: #ffd76a; text-shadow: 0 0 24px rgba(255,150,40,.8); }
+#results-place { font-size: 26px; font-weight: 800; color: #7df9c0; margin-top: 8px; }
+#results-table { margin-top: 18px; border-collapse: collapse; font-size: 17px; }
+#results-table td { padding: 6px 18px; border-bottom: 1px solid rgba(255,255,255,.18); text-align: left; }
+#results-table td:last-child { text-align: right; font-weight: 700; }
+#results-table tr.me td { color: #7df9c0; font-weight: 800; }
+#pause p { margin-top: 10px; font-size: 16px; color: #ffe9b0; }
+#menu-btn { background: linear-gradient(180deg, #b9c4ff, #7d8fe8); box-shadow: 0 6px 0 #3c4a9e, 0 10px 24px rgba(0,0,0,.5); }
